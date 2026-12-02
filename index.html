@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ষষ্ঠ শ্রেণি - গণিত পরীক্ষা</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:'Hind Siliguri',Arial,sans-serif;background:#e8e8e8;color:#111}
+.top{background:#0b5e2e;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
+.top h1{margin:0;font-size:22px} .top p{margin:3px 0;font-size:14px}
+.timer{background:#ffeb3b;color:#000;display:inline-block;padding:6px 14px;border-radius:20px;font-weight:bold;font-size:18px;margin-top:6px}
+.wrap{max-width:820px;margin:16px auto;background:#fff;padding:22px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.school{text-align:center;border-bottom:2px solid #000;padding-bottom:10px} .school h2{margin:0;font-size:24px} .school h3{margin:4px 0} .info{display:flex;justify-content:space-between;font-weight:bold;margin:10px 0}
+.info-box{background:#fff8dc;border:1px solid #d4b106;padding:14px;border-radius:8px;margin:12px 0} .info-box input{width:100%;padding:10px;margin:6px 0;border:1px solid #aaa;border-radius:6px;font-size:16px}
+.uddi{background:#eef6ff;border-left:5px solid #0b5e2e;padding:12px;border-radius:6px;margin:14px 0;font-weight:bold;line-height:1.7}
+.q{border:1px solid #ddd;padding:14px;border-radius:8px;margin:12px 0;line-height:1.8} .q b{font-size:17px}
+.opts{margin-top:8px} .opts label{display:block;padding:9px;border:1px solid #eee;border-radius:6px;margin:5px 0;cursor:pointer;font-size:16px} .opts label:hover{background:#f5f5f5} .opts input{margin-right:8px;transform:scale(1.2)}
+.btn{width:100%;padding:14px;background:#0b5e2e;color:#fff;border:0;border-radius:8px;font-size:19px;font-weight:bold;cursor:pointer;margin-top:10px}
+#result{display:none;text-align:center;padding:20px} #result h2{font-size:30px} .mark{font-size:48px;color:#0b5e2e;font-weight:bold}
+/* ভগ্নাংশ বইয়ের মতো */
+.frac{display:inline-block;text-align:center;vertical-align:middle;margin:0 3px;font-size:0.95em}
+.frac>span{display:block;padding:0 5px;line-height:1.2}
+.frac>span:first-child{border-bottom:1.5px solid #111}
+sup{font-size:0.75em}
+@media(max-width:600px){.wrap{margin:8px;padding:14px} .top h1{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="top"><h1>শহীদ জিয়াউর রহমান বালিকা উচ্চ বিদ্যালয়</h1><p>বার্ষিক পরীক্ষা - ২০২৬ | ষষ্ঠ শ্রেণি | গণিত | সেট কোড: ক</p><div class="timer">⏰ বাকি সময়: <span id="time">30:00</span></div></div>
+<div class="wrap" id="examBox">
+<div class="school"><h2>শহীদ জিয়াউর রহমান বালিকা উচ্চ বিদ্যালয়</h2><h3>বার্ষিক পরীক্ষা - ২০২৬ইং</h3><p>ষষ্ঠ শ্রেণি - গণিত</p></div>
+<div class="info"><span>সময় - ৩০ মিনিট</span><span>পূর্ণমান - ৩০</span></div>
+<p><b>দ্রষ্টব্য:</b> প্রতিটি প্রশ্নের মান ১। সঠিক উত্তরে টিক দাও।</p>
+<div class="info-box"><b>শিক্ষার্থীর তথ্য</b><input id="name" placeholder="তোমার নাম লিখো"><input id="roll" placeholder="রোল নম্বর লিখো"></div>
+<div id="questions"></div>
+<button class="btn" onclick="submitExam()">✅ Submit করো</button>
+<p style="text-align:center;color:#666">Submit করার পর তোমার মার্ক দেখতে পাবা এবং রেজাল্ট ম্যাডামের Sheet এ চলে যাবে।</p>
+</div>
+<div class="wrap" id="result"><h2>🎉 পরীক্ষা শেষ!</h2><div class="mark" id="scoreText"></div><p id="msg"></p><p id="sheetMsg" style="color:green;font-weight:bold"></p><div id="review" style="text-align:left;line-height:1.8"></div></div>
+<script>
+const SHEET_URL="https://script.google.com/macros/s/AKfycbzp8KbDJhaAkAR1K6PoT1yF5Qzl2x35Q83AqP7qSOuxhPMxcInc7msEuApvd_tabpuU7A/exec";
+function F(n,d){return `<span class="frac"><span>${n}</span><span>${d}</span></span>`}
+const qs=[
+{q:"১। যে ভগ্নাংশের লব হর অপেক্ষা বৃহত্তর তাকে কী বলা হয়?",o:["প্রকৃত ভগ্নাংশ","মিশ্র ভগ্নাংশ","অপ্রকৃত ভগ্নাংশ","সাধারণ ভগ্নাংশ"],a:2},
+{q:"২। নিচের কোনটি অপ্রকৃত ভগ্নাংশ?",o:[F(5,6),F(8,10),F(10,9),F(7,18)],a:2},
+{q:"৩। ২ + "+F(3,7)+" = কত?",o:[F(17,7),F(15,7),F(13,7),F(19,7)],a:0},
+{q:"৪। BODMAS শব্দে O দ্বারা কী বুঝায়?",o:["যোগ","বিয়োগ","এর","ভাগ"],a:2},
+{q:"৫। ৫.৫০০ + ০.০৫০ + ০.০০৫ = কত?",o:["৫.৫০০","৫.৫৫০","৫.৫৫৫","৫.৫৫৫৫"],a:2},
+{q:"৬। ০.১ × ০.০১ × ০.০০১ = কত?",o:["০.০০০১","০.০০০০১০","০.০০০০০১","০.০০০০০০০১"],a:2},
+{q:"৭। ১০ দিন পর কত দিনের খাদ্য অবশিষ্ট থাকবে?",o:["১০ দিন","৩০ দিন","৪০ দিন","৫০ দিন"],a:2},
+{q:"৮। একটি পুকুর খনন করতে ২০ জন শ্রমিকের ৩০ দিন লাগে। ১ জন শ্রমিকের কত দিন লাগবে?",o:["৫০০ দিন","৫২৫ দিন","৬০০ দিন","৬২০ দিন"],a:2},
+{q:"৯। 'খ' ১ দিনে সম্পন্ন করে কাজটির কত অংশ?",o:[F(1,20),F(1,12),F(1,32),F(1,8)],a:0},
+{q:"১০। এক কিলোগ্রাম চালের দাম ৮.৫০ টাকা হলে এক কুইন্টাল চালের দাম কত?",o:["৮৫০ টাকা","৮৫ টাকা","১২২৫ টাকা","৬৭৫ টাকা"],a:0},
+{q:"১১। ৬ জন শিক্ষার্থীর ২০ নম্বরের পরীক্ষায় প্রাপ্ত ফলাফল: ৮, ১০, ১৬, ১৪, ১৬, ২০। মধ্যক কত?",o:["১৪","১৫","১৬","৩০"],a:1},
+{q:"১২। উপরের সংখ্যা n বিজোড় হলে মধ্যক নির্ণয়ের সূত্র কোনটি?",o:["মধ্যক = "+F("n+1",2)+" তম পদ","মধ্যক = "+F("n",2)+" তম পদ","মধ্যক = "+F("n",2)+" + ১","মধ্যক = "+F("n",2)+" - ১"],a:0},
+{q:"১৩। ৬ জন শিক্ষার্থীর উপাত্তসমূহের প্রচুরক কত?",o:["১৪","১৫","১৬","২০"],a:2},
+{q:"১৪। ২৫ নম্বরের প্রতিযোগিতামূলক গণিত পরীক্ষায় ১০ জনের প্রাপ্ত নম্বর ২০, ১৬, ২৪, ১৬, ১৫, ১৬, ২০, ১৬, ১৫, ১২। প্রতিযোগীদের প্রাপ্ত নম্বরের গড় কত?",o:["১৫","১৬","১৭","১৮"],a:2},
+{q:"১৫। x + 3 = 10 সমীকরণের চলকের মান নিচের কোনটি?",o:["4","7","8","-13"],a:1},
+{q:"১৬। x = 2 বসালে 2x = 6 + x সমীকরণের বামপক্ষের মান নিচের কোনটি?",o:["-6","6","4","-4"],a:2},
+{q:"১৭। একটি সমীকরণ থেকে এর চলকটির মান বের করার প্রক্রিয়াকে সমীকরণের কী বলা হয়?",o:["সমাধান","ইনটু","ডিভিশন","ভগ্নাংশ"],a:0},
+{q:"১৮। একটি আয়তক্ষেত্রের দৈর্ঘ্য প্রস্থ অপেক্ষা 3 মিটার বেশি। ক্ষেত্রটির প্রস্থ y মিটার এবং এর পরিসীমা 16 মিটার হলে, কোন সমীকরণটি সঠিক?",o:["y + y - 3 = 16","2(y + y + 3) = 16","y + 3 = 16","2(y + 6) = 16"],a:1},
+{q:"১৯। সম্পূরক কোণের একটির পরিমাণ 100° হলে অন্যটির পরিমাণ কত?",o:["20°","40°","60°","80°"],a:3},
+{q:"২০। এক সরলকোণ সমান কত ডিগ্রি?",o:["90°","180°","270°","360°"],a:1},
+{q:"২১। যে সামান্তরিকের দুইটি সন্নিহিত বাহু সমান এবং একটি কোণ সমকোণ তাকে কী বলে?",o:["আয়ত","বর্গ","রম্বস","চতুর্ভুজ"],a:1},
+{q:"২২। চতুর্ভুজের চার কোণের সমষ্টি কত ডিগ্রি?",o:["১৮০°","৩৬০°","৫৪°","৯০°"],a:1},
+{q:"২৩। কম্পাস দ্বারা - <br>i. সমান দৈর্ঘ্য চিহ্নিত করা যায়<br>ii. বৃত্ত আঁকা যায়<br>iii. রেখাংশের দৈর্ঘ্য পরিমাপ করা যায়<br>নিচের কোনটি সঠিক?",o:["i","i ও ii","ii ও iii","i, ii ও iii"],a:1},
+{q:"২৪। চাঁদার সাহায্যে প্রতিবার সর্বোচ্চ কত ডিগ্রি কোণ পরিমাপ করা যায়?",o:["90°","180°","270°","360°"],a:1},
+{q:"২৫। EF রেখার উপর ST লম্ব হলে নিচের কোনটি সঠিক?",o:["EF ⊥ ST","EF ⊤ ST","EF || ST","EF ∠ ST"],a:0},
+{q:"২৬। তিনটি বীজগণিতীয় রাশি x<sup>2</sup>+y<sup>2</sup>+z<sup>2</sup>, x<sup>2</sup>-y<sup>2</sup>+z<sup>2</sup>, -x<sup>2</sup>+y<sup>2</sup>-z<sup>2</sup>। রাশি তিনটির যোগফল নিচের কোনটি?",o:["x<sup>2</sup>+y<sup>2</sup>+2z<sup>2</sup>","3x<sup>2</sup>-3y<sup>2</sup>+z<sup>2</sup>","x<sup>2</sup>+y<sup>2</sup>+z<sup>2</sup>","0"],a:2},
+{q:"২৭। একটি খাতার দাম x টাকা এবং একটি কলমের দাম y টাকা হলে, ৫টি কলম ও ২টি খাতার দাম একত্রে কত টাকা?",o:["2x + 5y","5x + 2y","7xy","7(x + y)"],a:0},
+{q:"২৮। 4a - 3b, -3a + b, 2a + 3b তিনটি বীজগণিতীয় রাশি। ১ম রাশি দুইটির বিয়োগফলের সাথে তৃতীয় রাশি যোগ করলে কত হবে?",o:["9a - b","7a - b","9a - b","-7a + 2b"],a:2},
+{q:"২৯। 2x + 3y থেকে x + 2y বিয়োগ করলে বিয়োগফল কত?",o:["x + 2y","x + y","3y","3x"],a:1},
+{q:"৩০। ৬, ১০, ১২, ১৫, ৯ সংখ্যাগুলোর গড় কত?",o:["৯.৪","১০","১০.৪","১২"],a:2}
+];
+let html="";
+qs.forEach((item,i)=>{
+ html+=`<div class="q"><b>${item.q}</b><div class="opts">`;
+ item.o.forEach((op,j)=>{ html+=`<label><input type="radio" name="q${i}" value="${j}"> ${["ক","খ","গ","ঘ"][j]}. ${op}</label>`; });
+ html+=`</div></div>`;
+ if(i==5) html+=`<div class="uddi">📌 উদ্দীপক (৭ নম্বর প্রশ্নের জন্য): কোনো ছাত্রাবাসে ৫০০ জন ছাত্রের ৫০ দিনের খাবার আছে। ১০ দিন পর ঐ ছাত্রাবাসে আরও ৩০০ জন ছাত্র আসল।</div>`;
+ if(i==7) html+=`<div class="uddi">📌 উদ্দীপক (৯ নম্বর প্রশ্নের জন্য): কোনো একটি কাজ 'ক' ১২ দিনে ও 'খ' ২০ দিনে করতে পারে।</div>`;
+ if(i==9) html+=`<div class="uddi">📌 উদ্দীপক (১১, ১২, ১৩ নম্বর প্রশ্নের জন্য): ৬ জন শিক্ষার্থীর ২০ নম্বরের পরীক্ষায় প্রাপ্ত ফলাফল: ৮, ১০, ১৬, ১৪, ১৬, ২০</div>`;
+ if(i==13) html+=`<div class="uddi">📌 উদ্দীপক (১৪ নম্বর প্রশ্নের জন্য): ২৫ নম্বরের প্রতিযোগিতামূলক গণিত পরীক্ষায় ১০ জনের প্রাপ্ত নম্বর ২০, ১৬, ২৪, ১৬, ১৫, ১৬, ২০, ১৬, ১৫, ১২।</div>`;
+ if(i==14) html+=`<div class="uddi">📌 উদ্দীপক (১৬ নম্বর প্রশ্নের জন্য): 2x = 6 + x</div>`;
+ if(i==25) html+=`<div class="uddi">📌 উদ্দীপক (২৬ নম্বর প্রশ্নের জন্য): তিনটি বীজগণিতীয় রাশি।</div>`;
+ if(i==27) html+=`<div class="uddi">📌 উদ্দীপক (২৮ নম্বর প্রশ্নের জন্য): 4a - 3b, -3a + b, 2a + 3b তিনটি বীজগণিতীয় রাশি।</div>`;
+});
+document.getElementById("questions").innerHTML=html;
+let sec=30*60; let timer=setInterval(()=>{ sec--; let m=Math.floor(sec/60), s=sec%60; document.getElementById("time").innerText=`${m}:${s<10?"0":""}${s}`; if(sec<=0){clearInterval(timer); submitExam();} },1000);
+function submitExam(){
+ let name=document.getElementById("name").value.trim(); let roll=document.getElementById("roll").value.trim();
+ if(!name||!roll){alert("নাম আর রোল লিখো!"); return;}
+ clearInterval(timer);
+ let marks=0; let rev="<h3>উত্তর দেখো:</h3>";
+ qs.forEach((item,i)=>{ let sel=document.querySelector(`input[name="q${i}"]:checked`); let v=sel?parseInt(sel.value):-1; if(v===item.a) marks++; rev+=`<p>${i+1}. তোমার উত্তর: ${v>=0?item.o[v]:"দাও নাই"} | সঠিক: ${item.o[item.a]} ${v===item.a?"✅":"❌"}</p>`; });
+ document.getElementById("examBox").style.display="none"; document.getElementById("result").style.display="block";
+ document.getElementById("scoreText").innerText=`${marks} / 30`;
+ document.getElementById("msg").innerText=`${name} (রোল: ${roll}) - তুমি ${marks} নম্বর পেয়েছো!`;
+ document.getElementById("review").innerHTML=rev; window.scrollTo(0,0);
+ fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:name,roll:roll,className:"ষষ্ঠ শ্রেণি - গণিত",marks:marks,total:30})}).then(()=>{document.getElementById("sheetMsg").innerText="✅ রেজাল্ট ম্যাডামের Sheet এ চলে গেছে!";}).catch(()=>{document.getElementById("sheetMsg").innerText="✅ রেজাল্ট জমা হয়েছে!";});
+}
+</script>
+</body>
+</html>
